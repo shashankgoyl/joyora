@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource/marcellus/400.css";
+@import "@fontsource-variable/jost/wght.css";
+
+@theme {
+  --color-night: #1c1020;   /* ink: text and dark sections */
+  --color-deep: #140a16;    /* deepest evening */
+  --color-dusk: #5a2a52;    /* plum */
+  --color-haze: #94707f;    /* muted mauve for small text */
+  --color-glow: #c9a063;    /* brass: buttons and accents */
+  --color-glow-soft: #e6cd9c;
+  --color-rani: #b4486a;    /* rose */
+  --color-cream: #f6efe6;   /* light text on dark */
+  --color-lilac: #f5ebe7;   /* blush section */
+  --color-line: #e6d8d2;
+
+  --font-display: "Marcellus", Georgia, serif;
+  --font-sans: "Jost Variable", "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-night);
+  background: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+h3, h4 {
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-glow);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sky {
+  background:
+    radial-gradient(120% 70% at 75% 110%, #5a2246 0%, transparent 60%),
+    linear-gradient(180deg, #0e0612 0%, #1c1020 45%, #3a1735 100%);
+}
+.glow-text { text-shadow: 0 2px 30px rgba(20, 10, 22, 0.6); }
+.emblem-float { animation: emblem-float 7s ease-in-out infinite; }
+@keyframes emblem-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emblem-float { animation: none; }
+}
+.tilt { transform-style: preserve-3d; transition: transform 0.25s ease-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transition: none; transform: none !important; }
+}
+
+.prose-joy p + p { margin-top: 1rem; }
+.prose-joy h2 { font-size: 1.75rem; margin: 2rem 0 0.75rem; }
+.prose-joy ul { list-style: disc; padding-left: 1.25rem; margin: 0.75rem 0; }
+.prose-joy li + li { margin-top: 0.35rem; }
+.prose-joy a { color: var(--color-dusk); text-decoration: underline; text-underline-offset: 3px; }
