@@ -6,10 +6,8 @@
 export const site = {
   name: "Joyora",
   // ← Your real domain once you connect it in Vercel (no trailing slash).
-  // Uses NEXT_PUBLIC_SITE_URL if set, otherwise the Vercel production address automatically.
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://joyora.in"),
+  // The site's main address (used for Google, sitemaps and link previews). NEXT_PUBLIC_SITE_URL overrides it.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://joyora.trippycrush.com",
   tagline: "Décor that makes the evening glow",
   description:
     "Joyora is a Delhi décor brand: fairy and curtain lights, sky lanterns and festive décor for homes, weddings and celebrations. Browse the range here and order on Meesho.",
